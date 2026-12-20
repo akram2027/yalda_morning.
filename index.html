@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#64152c">
+<title>صبحگاه یلدایی | دبیرستان زنده‌یاد موسی‌خانی</title>
+
+<style>
+:root {
+  --wine:#64152c;
+  --gold:#e8c77d;
+  --cream:#fff7e9;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:linear-gradient(135deg,#fff1dc,#f1d8d1);
+  color:#39232a;
+  font-family:Tahoma,Arial,sans-serif;
+  line-height:1.9;
+}
+.page {max-width:900px;margin:auto;padding:16px}
+.hero {
+  text-align:center;
+  padding:25px 18px;
+  border:3px solid var(--gold);
+  border-radius:26px;
+  background:linear-gradient(135deg,#3b0d20,#781d36,#a63d42);
+  color:#fff8e9;
+  box-shadow:0 12px 30px #4d142a33;
+}
+.lanterns {font-size:30px;letter-spacing:15px}
+.hero h1 {font-size:clamp(25px,5vw,39px);color:#ffe4a3}
+.date {
+  display:inline-block;
+  padding:5px 16px;
+  border:1px solid var(--gold);
+  border-radius:30px;
+  color:#ffe9b8;
+}
+.zekr {font-size:18px;color:#ffe3a0;font-weight:bold}
+.fruits {font-size:34px}
+.intro {text-align:center;color:#6b2638;font-weight:bold}
+.progress {
+  height:8px;
+  background:#e7c9bd;
+  border-radius:20px;
+  overflow:hidden;
+  margin:16px 3px 8px;
+}
+.bar {
+  height:100%;
+  width:12.5%;
+  background:linear-gradient(90deg,#a52d43,#d8a64d);
+  transition:width .3s;
+}
+.counter {text-align:center;color:#793047;font-size:13px}
+.card {
+  background:#fffaf2;
+  border:1px solid var(--gold);
+  border-radius:22px;
+  padding:25px;
+  margin:14px 0;
+  box-shadow:0 8px 22px #64213a12;
+  min-height:270px;
+}
+.section-tag {color:#a06a26;font-weight:bold;font-size:14px}
+h2 {color:#701b35;font-size:25px}
+.center {text-align:center}
+.big-emoji {font-size:48px}
+video {
+  width:100%;
+  max-height:430px;
+  background:#190b10;
+  border-radius:15px;
+  margin-top:12px;
+}
+.note {font-size:13px;color:#806a67}
+.controls {
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:15px 0 26px;
+}
+button {
+  font-family:inherit;
+  border:0;
+  border-radius:30px;
+  padding:11px 22px;
+  font-size:15px;
+  cursor:pointer;
+  background:var(--wine);
+  color:#fff8e9;
+}
+button.secondary {background:#ead6bd;color:#542034}
+button:disabled {opacity:.35}
+.choice {
+  display:block;
+  width:100%;
+  text-align:right;
+  background:#fff0df;
+  color:#552136;
+  border:1px solid #e7c9a1;
+  margin:9px 0;
+  border-radius:13px;
+}
+.result {
+  display:none;
+  background:#fff0d6;
+  border-right:4px solid #b77c31;
+  border-radius:12px;
+  padding:14px;
+  margin-top:14px;
+}
+.poem {font-size:20px;line-height:2.2;color:#77233c}
+.quiz-feedback {font-weight:bold;color:#6d2037;min-height:30px}
+footer {text-align:center;color:#6b3542;font-size:13px;padding:20px}
+@media(max-width:520px) {
+  .page {padding:10px}
+  .card {padding:18px}
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+<header class="hero">
+  <div class="lanterns">🏮 ✨ 🏮</div>
+  <h1>صبح یلدایی موسی‌خانی</h1>
+  <p>صبحی به شیرینی انار، به روشنی مهر و به گرمای کنار هم بودن</p>
+  <div class="date">دوشنبه ۳۰ آذر ۱۴۰۵ · ۱۱ رجب ۱۴۴۸</div>
+  <div class="zekr">ذکر روز: یا قاضی الحاجات</div>
+  <div class="fruits">🍉 ❤️ 📖 🍎</div>
+</header>
+
+<p class="intro">
+دانش‌آموزان عزیز؛ به صبحگاه مجازی یلدایی دبیرستان زنده‌یاد موسی‌خانی خوش آمدید.
+</p>
+
+<div class="progress">
+  <div class="bar" id="bar"></div>
+</div>
+<div class="counter" id="counter">بخش ۱ از ۸</div>
+
+<section class="card" id="content"></section>
+
+<nav class="controls">
+  <button class="secondary" id="prev" onclick="move(-1)" disabled>بخش قبلی</button>
+  <button id="next" onclick="move(1)">بخش بعدی ←</button>
+</nav>
+
+<footer>
+با مهر · معاونت پرورشی دبیرستان زنده‌یاد موسی‌خانی
+</footer>
+</main>
+
+<script>
+const sections = [
+
+`<div class="center">
+<div class="section-tag">بخش اول · آغاز برنامه</div>
+<div class="big-emoji">🍉 🏮</div>
+<h2>به نام خداوند مهربانی‌ها</h2>
+<p>دختران عزیز موسی‌خانی، صبح‌تان بخیر و دلتان گرم و روشن!</p>
+<p>امروز در آستانه بلندترین شب سال، کنار هم جمع شده‌ایم تا با لبخند، شعر، دانایی و مهربانی، صبحی خاطره‌انگیز بسازیم.</p>
+<p>یلدا یادآور این است که پس از هر تاریکی، روشنایی از راه می‌رسد؛ پس امید و مهربانی را در دل‌هایمان زنده نگه داریم.</p>
+<video controls playsinline preload="metadata">
+<source src="welcome-yalda.mp4" type="video/mp4">
+</video>
+<p class="note">کلیپ خوشامدگویی یلدا</p>
+</div>`,
+
+`<div class="center">
+<div class="section-tag">بخش دوم · تلاوت قرآن کریم</div>
+<div class="big-emoji">📖</div>
+<h2>آغاز روز با کلام نورانی خداوند</h2>
+<p>با دل‌هایی آرام و گوش‌هایی شنوا، به آیات نورانی قرآن کریم گوش می‌سپاریم.</p>
+<video controls playsinline preload="metadata">
+<source src="video2.mp4" type="video/mp4">
+</video>
+</div>`,
+
+`<div class="center">
+<div class="section-tag">بخش سوم · سرود ملی</div>
+<div class="big-emoji">🇮🇷</div>
+<h2>سرود پرافتخار جمهوری اسلامی ایران</h2>
+<p>اکنون به احترام میهن عزیزمان، به سرود ملی جمهوری اسلامی ایران گوش می‌سپاریم.</p>
+<video controls playsinline preload="metadata">
+<source src="video3.mp4" type="video/mp4">
+</video>
+</div>`,
+
+`<div class="center">
+<div class="section-tag">بخش چهارم · شعر و ادب فارسی</div>
+<div class="big-emoji">🌹📜</div>
+<h2>غزل‌خوانی دختران موسی‌خانی</h2>
+<p>یلدا با نام حافظ و شعر فارسی زیباتر می‌شود. از اجرای دلنشین دانش‌آموزان عزیزمان لذت ببرید.</p>
+<video controls playsinline preload="metadata">
+<source src="ghazal-hafez.mp4" type="video/mp4">
+</video>
+</div>`,
+
+`<div class="center">
+<div class="section-tag">بخش پنجم · لحظه‌ای با حافظ</div>
+<div class="big-emoji">📖✨</div>
+<h2>فال حافظ؛ با نیت خوب و دل روشن</h2>
+<p>در دل نیتی نیکو و امیدبخش داشته باشید؛ سپس دکمه زیر را بزنید.</p>
+<button onclick="fortune()">برای گشودن فال کلیک کنید</button>
+<div class="result" id="fortuneResult"></div>
+<p class="note">این بخش سرگرمی ادبی و فرصتی برای تأمل است؛ فال را پیش‌بینی قطعی آینده ندانیم.</p>
+</div>`,
+
+`<div>
+<div class="section-tag">بخش ششم · سرگرمی و دانایی</div>
+<h2>چیستان یلدایی</h2>
+<p>۱) سرخ و گردم، دانه‌دانه؛ شب یلدا در سفره‌ام نشانه. من چه هستم؟</p>
+<button class="choice" onclick="answer('q1','آفرین! پاسخ درست، انار است. ❤️')">انار</button>
+<button class="choice" onclick="answer('q1','یک بار دیگر فکر کن؛ میوه‌ای سرخ با دانه‌های فراوان است.')">سیب</button>
+<p class="quiz-feedback" id="q1"></p>
+<hr>
+<p>۲) کدام شاعر ایرانی به «لسان‌الغیب» مشهور است؟</p>
+<button class="choice" onclick="answer('q2','پاسخ را دوباره بررسی کن.')">فردوسی</button>
+<button class="choice" onclick="answer('q2','درست است؛ حافظ شیرازی! 🌹')">حافظ</button>
+<p class="quiz-feedback" id="q2"></p>
+</div>`,
+
+`<div class="center">
+<div class="section-tag">بخش هفتم · پیام تربیتی</div>
+<div class="big-emoji">💛</div>
+<h2>زیباترین رسم یلدا، مهربانی است</h2>
+<p>یلدا فقط به انار و هندوانه و شعر حافظ زیبا نمی‌شود؛ زیبایی واقعی آن به کنار هم بودن، شنیدن حرف‌های یکدیگر، احترام به بزرگ‌ترها و مهربانی با کوچک‌ترهاست.</p>
+<p>امشب فرصتی است تا با یک گفت‌وگوی صمیمانه، تشکر از پدر و مادر و شادی‌آفرینی برای اعضای خانواده، خاطره‌ای شیرین بسازیم.</p>
+<p><strong>یادمان باشد: طولانی‌ترین شب سال هم با نور محبت کوتاه و دلنشین می‌شود.</strong></p>
+</div>`,
+
+`<div class="center">
+<div class="section-tag">بخش هشتم · پایان برنامه</div>
+<div class="big-emoji">🍉🎉</div>
+<h2>یلدایتان مبارک، دختران پرتلاش موسی‌خانی</h2>
+<p>امیدواریم لحظه‌هایتان سرشار از آرامش، لبخند، سلامتی و موفقیت باشد.</p>
+<p>برای شما و خانواده‌های گرامی‌تان شبی گرم و خاطره‌انگیز آرزو می‌کنیم.</p>
+<p class="poem">دلتان روشن، روزگارتان بهاری و مهر در خانه‌هایتان جاری باد.</p>
+<p>با مهر و احترام<br><strong>معاونت پرورشی دبیرستان زنده‌یاد موسی‌خانی</strong></p>
+</div>`
+
+];
+
+let current = 0;
+
+function render() {
+  document.getElementById('content').innerHTML = sections[current];
+  document.getElementById('counter').textContent =
+    `بخش ${current+1} از ${sections.length}`;
+  document.getElementById('bar').style.width =
+    ((current+1)/sections.length*100)+'%';
+  document.getElementById('prev').disabled = current === 0;
+  document.getElementById('next').textContent =
+    current === sections.length-1 ? 'بازگشت به آغاز ↺' : 'بخش بعدی ←';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function move(step) {
+  if(current === sections.length-1 && step === 1) {
+    current = 0;
+  } else {
+    current = Math.max(0,Math.min(sections.length-1,current+step));
+  }
+  render();
+}
+
+const fortunes = [
+{
+v:'جهان بر ابروی عید از هلال وسمه کشید / هلال عید در ابروی یار باید دید',
+m:'پیام این بیت: زیبایی را در نگاه مهربان و دل شاد جست‌وجو کن؛ شادی را با دیگران قسمت کن.'
+},
+{
+v:'یوسف گمگشته بازآید به کنعان غم مخور / کلبه احزان شود روزی گلستان غم مخور',
+m:'پیام این بیت: در روزهای دشوار امیدت را حفظ کن و برای بهتر شدن اوضاع، صبورانه تلاش کن.'
+},
+{
+v:'رسید مژده که ایام غم نخواهد ماند / چنان نماند و چنین نیز هم نخواهد ماند',
+m:'پیام این بیت: شرایط همیشه یکسان نمی‌ماند؛ با امید، پشتکار و نگاه مثبت تلاش کن.'
+}
+];
+
+function fortune() {
+  let f = fortunes[Math.floor(Math.random()*fortunes.length)];
+  let box = document.getElementById('fortuneResult');
+  box.style.display = 'block';
+  box.innerHTML = '<div class="poem">'+f.v+'</div><p>'+f.m+'</p>';
+}
+
+function answer(target,msg) {
+  document.getElementById(target).textContent = msg;
+}
+
+render();
+</script>
+</body>
+</html>
